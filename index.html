@@ -1,45 +1,47 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport"
-        content="width=device-width,
-                 initial-scale=1.0,
-                 maximum-scale=1.0,
-                 user-scalable=no">
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
-    <title>QR</title>
+    <title>QR Guidebook</title>
 
     <style>
+        /* =========================
+           RESET CƠ BẢN
+        ========================= */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
-        html,
-        body {
+        html, body {
             width: 100%;
             height: 100%;
             overflow: hidden;
             background: #000;
         }
 
-        /* KHU VỰC SLIDER */
+        /* =========================
+           SLIDER
+        ========================= */
         .slider {
+            display: flex;
             width: 100%;
             height: 100%;
-
-            display: flex;
-
-            overflow-x: scroll;
+            overflow-x: auto;
             overflow-y: hidden;
 
             scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
 
             scrollbar-width: none;
+            -ms-overflow-style: none;
+
             -webkit-overflow-scrolling: touch;
         }
 
@@ -47,78 +49,95 @@
             display: none;
         }
 
-        /* MỖI TRANG */
+        /* =========================
+           TỪNG TRANG
+        ========================= */
         .slide {
             flex: 0 0 100%;
-
             width: 100%;
             height: 100%;
 
-            scroll-snap-align: start;
-
             display: flex;
-
             justify-content: center;
             align-items: center;
 
             position: relative;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
         }
 
-        /* ẢNH */
+        /* =========================
+           HÌNH ẢNH
+        ========================= */
         .slide img {
             display: block;
-
             width: 100%;
             height: 100%;
-
             object-fit: contain;
         }
 
-        /* THÔNG BÁO KHI ẢNH LỖI */
+        /* =========================
+           THÔNG BÁO LỖI
+        ========================= */
         .error {
-            color: white;
-
+            color: #fff;
             font-family: Arial, sans-serif;
             font-size: 18px;
-
             text-align: center;
-
             padding: 20px;
         }
 
-        /* CÁC CHẤM */
+        /* =========================
+           CHẤM CHỈ BÁO TRANG
+        ========================= */
         .dots {
             position: fixed;
-
             bottom: 15px;
             left: 0;
 
             width: 100%;
-
-            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
 
             z-index: 10;
+            pointer-events: none;
         }
 
         .dot {
-            display: inline-block;
-
+            display: block;
             width: 8px;
             height: 8px;
 
-            margin: 4px;
-
             border-radius: 50%;
-
             background: rgba(255, 255, 255, 0.45);
 
-            transition: 0.2s;
+            border: none;
+            cursor: pointer;
+            pointer-events: auto;
+
+            transition: all 0.2s ease;
         }
 
         .dot.active {
-            background: white;
+            background: #fff;
+            transform: scale(1.3);
+        }
 
-            transform: scale(1.25);
+        /* =========================
+           MÀN HÌNH NHỎ
+        ========================= */
+        @media (max-width: 480px) {
+            .dots {
+                bottom: 12px;
+                gap: 7px;
+            }
+
+            .dot {
+                width: 7px;
+                height: 7px;
+            }
         }
     </style>
 </head>
@@ -126,9 +145,8 @@
 <body>
 
     <!-- =========================
-         CÁC TRANG
+         KHU VỰC HIỂN THỊ ẢNH
     ========================= -->
-
     <div class="slider" id="slider">
 
         <div class="slide">
@@ -158,41 +176,57 @@
         <div class="slide">
             <img src="7.jpg" alt="Page 7">
         </div>
-            
+
+        <div class="slide">
+            <img src="8.jpg" alt="Page 8">
+        </div>
+	
+	<div class="slide">
+            <img src="9.jpg" alt="Page 9">
+        </div>
+	
+	<div class="slide">
+            <img src="10.jpg" alt="Page 10">
+        </div>
+
+	<div class="slide">
+            <img src="11.jpg" alt="Page 11">
+        </div>
+
+
 
     </div>
-
 
     <!-- =========================
          CHẤM CHỈ BÁO
     ========================= -->
-
     <div class="dots" id="dots">
 
-        <span class="dot active"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
-        <span class="dot"></span>
+        <button class="dot active" aria-label="Trang 1"></button>
+        <button class="dot" aria-label="Trang 2"></button>
+        <button class="dot" aria-label="Trang 3"></button>
+        <button class="dot" aria-label="Trang 4"></button>
+        <button class="dot" aria-label="Trang 5"></button>
+        <button class="dot" aria-label="Trang 6"></button>
+        <button class="dot" aria-label="Trang 7"></button>
+        <button class="dot" aria-label="Trang 8"></button>
+	<button class="dot" aria-label="Trang 9"></button>
+        <button class="dot" aria-label="Trang 10"></button>
+        <button class="dot" aria-label="Trang 11"></button>
         
     </div>
 
-
+    <!-- =========================
+         JAVASCRIPT
+    ========================= -->
     <script>
+
         const slider = document.getElementById("slider");
-
         const dots = document.querySelectorAll(".dot");
-
         const slides = document.querySelectorAll(".slide");
 
-
-        /* =========================
-           KIỂM TRA ẢNH
-        ========================= */
-
-        document.querySelectorAll(".slide img").forEach(function (img, index) {
+        /* KIỂM TRA ẢNH */
+        document.querySelectorAll(".slide img").forEach((img, index) => {
 
             img.addEventListener("error", function () {
 
@@ -204,61 +238,57 @@
 
                 message.className = "error";
 
-                message.innerHTML =
-                    "Không thể tải ảnh " +
-                    (index + 1) +
-                    ".jpg<br><br>" +
-                    "Hãy kiểm tra tên file và vị trí file.";
+                message.textContent =
+                    "Không thể tải ảnh " + (index + 1) + ".jpg. " +
+                    "Vui lòng kiểm tra tên file và vị trí file.";
 
                 img.parentElement.appendChild(message);
+
             });
 
         });
 
-
-        /* =========================
-           CẬP NHẬT CHẤM
-        ========================= */
+        /* CẬP NHẬT CHẤM THEO TRANG */
+        let scrollTimeout;
 
         slider.addEventListener("scroll", function () {
 
-            const page = Math.round(
-                slider.scrollLeft / slider.clientWidth
-            );
+            clearTimeout(scrollTimeout);
 
-            dots.forEach(function (dot, index) {
+            scrollTimeout = setTimeout(() => {
 
-                dot.classList.toggle(
-                    "active",
-                    index === page
+                const page = Math.round(
+                    slider.scrollLeft / slider.clientWidth
                 );
 
-            });
+                dots.forEach((dot, index) => {
+
+                    dot.classList.toggle(
+                        "active",
+                        index === page
+                    );
+
+                });
+
+            }, 50);
 
         });
 
-
-        /* =========================
-           CLICK VÀO CHẤM
-        ========================= */
-
-        dots.forEach(function (dot, index) {
+        /* NHẤN CHẤM ĐỂ CHUYỂN TRANG */
+        dots.forEach((dot, index) => {
 
             dot.addEventListener("click", function () {
 
                 slider.scrollTo({
-
                     left: index * slider.clientWidth,
-
                     behavior: "smooth"
-
                 });
 
             });
 
         });
+
     </script>
 
 </body>
-
 </html>
